@@ -21,10 +21,13 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	// TODO: реализовать функцию
 	slice := strings.Split(datastring, ",")
 	if len(slice) != 2 {
-		return fmt.Errorf("неверный формат: ожидается 2 параметра, получено %d", len(slice))
+		return fmt.Errorf("invalid format: define parameter 2 received %d", len(slice))
 	}
 	steps, err := strconv.Atoi(slice[0])
-	if err != nil || steps <= 0 {
+	if err != nil {
+		return fmt.Errorf("invalid number format: %w", err)
+	}
+	if steps <= 0 {
 		return fmt.Errorf("количество шагов должно быть положительным, получено %d", steps)
 	}
 	ds.Steps = steps
